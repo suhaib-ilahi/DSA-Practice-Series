@@ -1,4 +1,7 @@
 /*
+Link to the doc: https://docs.google.com/document/d/1HJ-uQ5VpiTRoW50S0L6sootpiOR_gJ1k6vHUxAiVgR0/edit?tab=t.0
+Video1: https://drive.google.com/file/d/1ZaW2csWFdSKu_onDtE4i3BVLV0pgO5KG/view?usp=sharing
+Video2 : https://drive.google.com/file/d/164J1tJJVTy_zhpdUlLi-IBO0hZvB9s3G/view
 You are given an array and you have to find the quadraplets of the array satisfying the conditions a[i]+ a[j] > k1 & a[k] + a[l] > k2. Find all the quadraplets and store their indices or cnt the number of possible quadruplets. (Google OA)
 
 
@@ -13,7 +16,7 @@ for(i = 0 -> n - 3){
                 cnt++;
                 OR
                 ans.push_back({i, j, k l});
-            }   
+            }
         }
     }
     }
@@ -22,7 +25,7 @@ for(i = 0 -> n - 3){
 TC: O(n^4)
 SC: O(1)
 
-Optimization :-> Easy version; 
+Optimization :-> Easy version;
 
 -> Given a sorted array of size N; find the count(number) of pairs (i,j) such that a[i] + a[j] > k -> (i<j)
 
@@ -61,7 +64,7 @@ for(j = 1 -> N - 2){ O(N)
         if(a[i] + a[j] > k1) cnt1++
         i--
         }
-    
+
     int l = n - 1, k = j + 1, cnt2 = 0
 
     while(k < l){ O(n - j)
@@ -90,7 +93,7 @@ For the k,l we will find it in O(1) time. Similarly to find the pairs k,l we wil
 a[k] + a[l] > k2 => a[k] > k2 - a[l]
 
 smallest k such that above condition satisfies. We can use the binary search for this too. We can do this in nlogn time and store them in s array.
-Then what will be the all possible pairs from [j +1 ,n-1] will be the sum of s[j+1] + .... + s[n-1]  
+Then what will be the all possible pairs from [j +1 ,n-1] will be the sum of s[j+1] + .... + s[n-1]
 So we will make a suffix array where suffix[i] present the sum from s[i] to s[n-1]
 And now we can acces this in O(1) time.
 
@@ -120,7 +123,7 @@ for(int i = n - 2 -> 0){
 for(int j = 1 -> N - 1){
     //possible i,j pairs by binary search
     int s = 0,e = j -1, toFind = k1 - a[j]
-    
+
     while( s< e){
         int mid = s + ( e - s) / 2
         if(a[mid] > toFind){
@@ -170,9 +173,8 @@ for(int j = 1 -> N - 1){
     //possible i,j pairs by binary search
    cnt1 = p[j]
    cnt2 = s[j+1]
-   
+
 
     totalCnt += cnt1 * cnt2
     }
 */
-
